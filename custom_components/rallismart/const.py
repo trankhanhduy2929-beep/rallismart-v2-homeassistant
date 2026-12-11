@@ -10,6 +10,6 @@ SCAN_INTERVAL_SEC = 30
 
 # License
 DEFAULT_LICENSE_SERVER = "https://rallismart-license.vercel.app"
-WEBSITE_URL = "https://rallismart-license.vercel.app"
-ACTIVATE_URL = WEBSITE_URL + "/activate"
+WEBSITE_URL = "https://dkore.vndns.io.vn/rallismart"
+ACTIVATE_URL = WEBSITE_URL
 LICENSE_HEARTBEAT_HOURS = 6

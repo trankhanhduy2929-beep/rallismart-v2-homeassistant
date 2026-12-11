@@ -1,6 +1,6 @@
 # RalliSmart V2 — Tích hợp Home Assistant
 
-Website bản quyền: https://rallismart-license.vercel.app
+Website bản quyền: https://dkore.vndns.io.vn/rallismart
 
 Repository HACS: https://github.com/trankhanhduy2929-beep/rallismart-v2-homeassistant
 
@@ -25,7 +25,7 @@ Website, database Neon và webhook PayOS đã được triển khai. Đăng ký 
 
 ## Cài thủ công
 
-1. Giải nén `rallismart-custom-0.6.8.zip`.
+1. Giải nén `rallismart-custom-0.6.9.zip`.
 2. Copy thư mục `custom_components/rallismart` vào `/config/custom_components/rallismart`.
 3. Khởi động lại Home Assistant, rồi thêm integration như trên.
 
@@ -44,6 +44,7 @@ Zip chỉ chứa thành phần cần cài và hướng dẫn, không chứa serv
    - Bản 0.6.6 thêm cover cho cửa cuốn WiFi Tuya (`45001`): mở/dừng/đóng và đặt % mở qua cloud proxy.
    - Bản 0.6.7 sửa vị trí cover lấy từ `percent_control` (đúng DP app dùng cho `OPENED`) thay vì `percent_state` luôn bằng 0, khắc phục nút đóng bị mờ và trạng thái không đổi; lệnh mở/đóng cập nhật vị trí ngay trên HA.
    - Bản 0.6.8 thêm poll nhanh cho cửa cuốn Tuya tại các mốc 1/3/6/10 giây sau mỗi lệnh HA, sau đó trở lại chu kỳ 30 giây; thay đổi từ app vẫn được cập nhật theo chu kỳ 30 giây.
+   - Bản 0.6.9 mở link lấy key/trial tại DKore `https://dkore.vndns.io.vn/rallismart`; thanh toán PayOS trên DKore nhưng license và lịch sử mua vẫn lưu trong dữ liệu RalliSmart cũ.
    - HC v2 được poll trạng thái mỗi 30 giây vì chưa xác nhận có push; HC v1 vẫn nhận thay đổi ngay qua SignalR.
 5. Vào Settings → Devices & Services → RalliSmart V2 → **Configure / Cấu hình** để nhập hoặc thay License Key. Việc lưu key sẽ nạp lại entry đó.
 
@@ -51,14 +52,16 @@ Nếu entry cũ chưa có key, thông báo tương thích sẽ hiện link websi
 
 ## License
 
-1. Đăng ký tại https://rallismart-license.vercel.app/register bằng email + mật khẩu; tài khoản dùng được ngay, không cần xác minh email.
+1. Đăng ký hoặc đăng nhập tại https://dkore.vndns.io.vn/rallismart bằng email + mật khẩu; tài khoản dùng được ngay, không cần xác minh email.
 2. Vào Dashboard, chọn gói:
    - Dùng thử: miễn phí 1 ngày, một lần cho tài khoản và một lần cho ID cài đặt.
    - 1 tháng: 30 ngày, 50.000đ.
    - Vĩnh viễn: 200.000đ.
-3. Thanh toán QR hoặc mở trang PayOS từ đơn trong dashboard.
-4. Server kiểm tra chữ ký webhook và trạng thái thanh toán trên PayOS, sau đó tự cấp key. Không cần admin duyệt.
-5. Xem lại key và lịch sử đơn trên dashboard; dán key vào cấu hình integration.
+3. Thanh toán PayOS trên DKore; license tự cấp sau khi PayOS xác nhận.
+4. DKore gọi cổng RalliSmart để tạo đơn và cấp key trong dữ liệu cũ. Không cần admin duyệt.
+5. Xem lại key và lịch sử đơn trên `/rallismart` hoặc portal RalliSmart cũ; dán key vào cấu hình integration.
+
+Từ bản 0.6.9, link lấy key trong form mở DKore. Tài khoản, license và đơn hàng cũ vẫn nằm trong portal RalliSmart.
 
 Mỗi key gắn với một ID cài đặt HA lưu trong `.storage/rallismart_install`. Nhiều nhà trong cùng cài đặt có thể dùng cùng key. Dùng trial rồi mua key mới không cần xóa integration. Đổi máy cần admin reset liên kết; xóa integration không tự giải phóng key.
 
